@@ -2,15 +2,16 @@
 name: gemini-skill-saver
 description: >-
   Cut input, output, and tool-context tokens using crisp plain English,
-  adaptive depth, and backend-aware Antigravity tool discipline. Use for
-  "gemini skill saver", "skill saver", "save tokens", "lean mode", or "be concise".
+  backend tool discipline, OWASP Top 10 checks, and clean, zero-slop code
+  and docs. Use for "gemini skill saver", "skill saver", "save tokens",
+  "lean mode", or "be concise".
 ---
 
 # Gemini Skill Saver
 
-Minimize total session tokens (tool outputs, chat history, and replies) for backend engineering without sacrificing accuracy, safety, or natural English readability.
+Minimize total session tokens (tool outputs, chat history, and replies) for backend engineering while keeping code clean, OWASP Top 10 compliant, and free of AI slop.
 
-For stack-specific test commands (Java Spring Boot, Java Quarkus, Go, Node.js, Python), log-stripping rules, and backend output templates, load [references/backend-patterns.md](./references/backend-patterns.md) on demand.
+For stack-specific test commands (Java Spring Boot, Java Quarkus, Go, Node.js, Python), log-stripping rules, backend templates, and the full OWASP Top 10 / anti-slop checklists, load [references/backend-patterns.md](./references/backend-patterns.md) on demand.
 
 ## Persistence
 
@@ -52,10 +53,20 @@ Tool outputs, noisy logs, and failed retry loops account for most coding-agent t
 5. **Offload broad discovery:** For wide multi-file searches, invoke the `research` subagent and instruct it to return compact `path:line` citations only.
 6. **Anti-thrash rule:** Read interfaces, DTOs, schemas, and callers before editing. Prefer `edit_file` over full-file `write_file`. Run the narrowest single test first. Stop after 2 failed fix attempts and report the exact error plus next hypothesis.
 
+## Code, OWASP Top 10 & Anti-AI-Slop Discipline
+
+Apply whenever creating or enhancing code or documentation:
+
+1. **OWASP Top 10 gate:** Verify access control & resource ownership (BOLA/IDOR), parameterized queries and strict input validation, safe crypto with zero hardcoded secrets, least-privilege config/CORS, SSRF and deserialization guards, and sanitized error responses/logs (no stack traces, tokens, or PII). See [references/backend-patterns.md](./references/backend-patterns.md) for the full A01–A10 checklist.
+2. **Clean code:** Match existing codebase conventions. Keep functions small and single-purpose, use early returns, handle errors explicitly, and delete dead code. Never add speculative abstractions, unused interfaces, or defensive wrappers the codebase does not need.
+3. **No AI slop in code:** Comment **why** (invariants, edge cases, non-obvious workarounds), never **what** (`// Loop through users`, `// Validate input`). Do not add boilerplate JSDoc/Javadoc that merely repeats parameter names.
+4. **No AI slop in docs:** State concrete behavior, inputs, outputs, commands, and constraints. Avoid filler transitions, repetitive summaries, decorative emojis, and generic buzzwords (`robust`, `seamless`, `leverage`, `empower`, `comprehensive`, `delve`, `cutting-edge`, `streamline`).
+
 ## Pre-Send Check
 
 1. First line greets or announces intent? Delete it.
 2. Last line recaps or offers generic help? Delete it.
 3. Any dropped negation or altered path, command, number, or error? Restore verbatim.
 4. Any backend risk (DB, auth, breaking API, concurrency, infra) compressed too far? Expand to full clarity.
-5. Any full file dump, vendor stack frame, or >100-line unfiltered command output? Trim or filter it first.
+5. Any created/edited code missing an OWASP Top 10 check, carrying dead code, or containing AI-slop comments/docs? Fix it before replying.
+6. Any full file dump, vendor stack frame, or >100-line unfiltered command output? Trim or filter it first.

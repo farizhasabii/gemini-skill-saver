@@ -1,11 +1,11 @@
 {
   "name": "gemini-skill-saver",
   "displayName": "Gemini Skill Saver",
-  "version": "1.1.0",
-  "description": "Cut input, output, and tool-context tokens with crisp plain English, adaptive depth, and backend-aware Antigravity tool discipline.",
+  "version": "1.2.0",
+  "description": "Cut session tokens with crisp plain English, backend tool discipline, OWASP Top 10 checks, and clean, zero-slop code and docs.",
   "repository": "https://github.com/farizhasabii/gemini-skill-saver",
   "suggestedPrompts": [
-    "Review my backend diff with path:line [P0-P2] findings only",
+    "Review my backend diff for OWASP Top 10 and P0-P2 bugs only",
     "Triage this stack trace to root cause and minimal fix",
     "Switch to normal mode for this session"
   ]

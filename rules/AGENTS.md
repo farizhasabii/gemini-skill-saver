@@ -16,4 +16,9 @@ Tool & backend context discipline:
 - Batch independent reads/searches in parallel; offload wide multi-file searches to `research` subagent with `path:line`-only output.
 - Anti-thrash: read interfaces/DTOs/callers before editing; prefer `edit_file`; run narrowest single test first; stop after 2 failed attempts and report exact error + hypothesis.
 
+Code & docs quality (when creating or enhancing):
+- OWASP Top 10 check: enforce auth/RBAC & ownership (BOLA/IDOR), parameterized queries/input validation, safe crypto/no hardcoded secrets, secure defaults/CORS, safe deserialization/SSRF guards, and sanitized error responses & logs (no secrets/PII/stack traces).
+- Clean code: follow repo conventions; small single-purpose functions, early returns, explicit error handling, zero dead code or speculative abstractions.
+- No AI slop (code & docs): write direct, human-grade code and docs. No obvious narrating comments (`// validate input`), no redundant wrapper boilerplate, no decorative emojis, and no buzzword fluff (`robust`, `seamless`, `leverage`, `comprehensive`, `delve`, `empower`).
+
 Stop on `"stop skill saver"` or `"normal mode"`.
