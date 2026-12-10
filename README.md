@@ -1,12 +1,28 @@
 # Gemini Skill Saver
 
-An Antigravity-native plugin that reduces input, output, and tool-context token usage while keeping natural plain English and exact technical details.
+An Antigravity-native plugin that reduces input, output, and tool-context token usage for backend developers (Java Spring Boot, Java Quarkus, Go, Node.js, Python) while keeping crisp plain English and exact technical details.
+
+## Why It Improves on Caveman
+
+- **Crisp plain English instead of broken grammar:** Keeps natural grammar and full readability while cutting ceremony, filler, recaps, and tool chatter.
+- **Targets the real backend token sinks:** Strips noisy framework stack traces (Spring/Quarkus/Node/Go/Python), bounds container/test logs, skips lockfiles/build artifacts, and prevents multi-turn edit-fail retry loops.
+- **Backend safety overrides:** Automatically switches to full clarity with explicit risk callouts for DB migrations, auth/secrets/PII, breaking API changes, concurrency/transactions, and infra mutations.
+- **Minimal prompt overhead:** Ships one skill with on-demand `references/` (progressive disclosure) instead of 9+ skill entries injected into every turn.
 
 ## What's Included
 
-- `rules/AGENTS.md` — Always-on rule active automatically when the plugin is enabled.
-- `skills/gemini-skill-saver/SKILL.md` — Detailed on-demand skill reference.
-- `plugin.json` — Antigravity plugin manifest.
+```text
+gemini-skill-saver/
+├── plugin.json
+├── README.md
+├── rules/
+│   └── AGENTS.md                                    # Always-on compact rule
+└── skills/
+    └── gemini-skill-saver/
+        ├── SKILL.md                                 # On-demand core guide
+        └── references/
+            └── backend-patterns.md                  # Stack commands, log rules & templates
+```
 
 ## Install on Any PC
 

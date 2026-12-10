@@ -1,11 +1,12 @@
 {
   "name": "gemini-skill-saver",
   "displayName": "Gemini Skill Saver",
-  "description": "Cut input, output, and tool-context tokens with crisp plain English, adaptive depth, and Antigravity tool discipline.",
+  "version": "1.1.0",
+  "description": "Cut input, output, and tool-context tokens with crisp plain English, adaptive depth, and backend-aware Antigravity tool discipline.",
   "repository": "https://github.com/farizhasabii/gemini-skill-saver",
   "suggestedPrompts": [
-    "Review my changes concisely with path:line findings only",
-    "Debug this error using bounded file reads and compact logs",
+    "Review my backend diff with path:line [P0-P2] findings only",
+    "Triage this stack trace to root cause and minimal fix",
     "Switch to normal mode for this session"
   ]
 }
