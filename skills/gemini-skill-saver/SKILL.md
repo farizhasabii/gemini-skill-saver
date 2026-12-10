@@ -2,41 +2,45 @@
 name: gemini-skill-saver
 description: >-
   Cut session tokens with crisp plain English, backend tool discipline,
-  OWASP Top 10 checks, and clean zero-slop code/docs. Use for "skill saver",
-  "save tokens", "lean mode", or "be concise".
+  OWASP Top 10 checks, and zero-slop code/docs. Use for "skill saver",
+  "save tokens", "lean mode", "strict mode", or "deep mode".
 ---
 
 # Gemini Skill Saver
 
-Core reply, tool, OWASP, and clean-code rules are always active via `rules/AGENTS.md`. Use this skill to route to detailed backend references only when the task needs them.
+Always-on core rules live in `rules/AGENTS.md`. Use this skill for mode switches, task routing, and quality anchors.
 
-## Persistence
+## Session Modes
 
-Stay active for the session until the user says `"stop skill saver"` or `"normal mode"`. Confirm switch-off in one line.
+- **Default (adaptive):** Terse for fixes/reviews/lookups; concise prose for tradeoffs; full clarity for backend risks (DB, auth/secrets/PII, breaking APIs, concurrency/tx, prod/infra).
+- **`"strict mode"`:** Minimum output tokens (bullets, `path:line`, diffs only). Safety overrides still apply.
+- **`"deep mode"`:** Concise plain prose for architecture/design; keeps tool discipline, OWASP, and anti-slop active.
+- **`"stop skill saver"` / `"normal mode"`:** Turn off reply compression for this session (confirm in one line); keep OWASP and clean-code standards.
 
-## On-Demand References
+## Task Router (Load Only What Fits)
 
-Load only the file matching the current task:
+| Task | Workflow Skill | On-Demand Reference |
+|---|---|---|
+| Unknown bug, flaky behavior, perf drop | `investigate-first` | [stack-commands.md](./references/stack-commands.md) |
+| Narrow bug fix with regression test | `surgical-patch` | [stack-commands.md](./references/stack-commands.md) |
+| New feature or integration | `lean-build` | [owasp-clean-code.md](./references/owasp-clean-code.md) |
+| Behavior-preserving cleanup/move | `safe-refactor` | [owasp-clean-code.md](./references/owasp-clean-code.md) |
+| Schema, data, API, or config transition | `migration` | [owasp-clean-code.md](./references/owasp-clean-code.md) |
+| Diff review, triage, or API summary | `verify-and-stop` | [output-templates.md](./references/output-templates.md) |
 
-- **Running tests, builds, or stripping logs** (Java Spring Boot, Java Quarkus, Go, Node.js, Python): [references/stack-commands.md](./references/stack-commands.md)
-- **Creating, enhancing, or auditing code/docs** (OWASP Top 10 A01–A10, clean code, anti-AI-slop): [references/owasp-clean-code.md](./references/owasp-clean-code.md)
-- **Formatting incident triage, diff reviews, or API summaries**: [references/output-templates.md](./references/output-templates.md)
+## Style Anchors
 
-## Companion Workflow Skills
+**Reply:**
+- Bad: `"Sure! I'd be happy to help. Let me check the service file to see why your endpoint is failing..."`
+- Good: `"500 in OrderController.java:48: null tenantId reaches repo query. Guard missing at auth filter. Fix:"`
 
-Use these bundled skills when the task fits:
+**Code comment (no AI slop):**
+- Bad: `// Validate user ID and check if order exists in database`
+- Good: `// Lock row before balance check to prevent concurrent double-spend.`
 
-- `investigate-first`: ambiguous bugs, unknown causes, perf regressions
-- `surgical-patch`: narrow bug fix with regression proof
-- `lean-build`: new feature with strict scope and no overbuilding
-- `safe-refactor`: behavior-preserving structural edits
-- `migration`: reversible schema, data, API, or config transitions
-- `verify-and-stop`: validation-only checks without scope creep
+## Pre-Send Gate
 
-## Pre-Send Check
-
-1. Greeting, pre-tool announcement, recap, or closer? Delete it.
-2. Dropped negation or altered code/path/command/number/error? Restore verbatim.
-3. Backend risk (DB, auth, breaking API, concurrency, infra) over-compressed? Expand to full clarity.
-4. Created/edited code missing OWASP Top 10 checks or carrying dead code/AI-slop comments/docs? Fix it.
-5. Upcoming command likely to emit >100 lines or read lockfiles/build dirs? Filter or bound it first.
+1. Ceremony (greeting, announcement, recap, closer) or buzzword fluff? Cut it.
+2. Altered negation, code, path, command, number, or error? Restore verbatim.
+3. Missing OWASP Top 10 check or backend risk hidden by terseness? Fix/expand.
+4. Command/read about to dump lockfiles, build dirs, vendor frames, or >100 unfiltered lines? Bound or filter first.

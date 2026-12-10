@@ -1,7 +1,7 @@
 {
   "name": "gemini-skill-saver",
   "displayName": "Gemini Skill Saver",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Cut session tokens with crisp plain English, backend tool discipline, OWASP Top 10 checks, clean zero-slop code/docs, and 6 lean engineering workflow skills.",
   "repository": "https://github.com/farizhasabii/gemini-skill-saver",
   "suggestedPrompts": [

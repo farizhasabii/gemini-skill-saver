@@ -54,7 +54,7 @@ Antigravity discovers and enables the plugin on the next turn.
 git -C ~/.gemini/config/plugins/gemini-skill-saver pull
 ```
 
-## Disable
+## Modes & Disable
 
-- Current session only: say `"stop skill saver"` or `"normal mode"`.
-- Globally: toggle **Gemini Skill Saver** off in Antigravity Customizations.
+- Switch reply depth in-session: `"strict mode"`, `"deep mode"`, or `"stop skill saver"` / `"normal mode"`.
+- Disable globally: toggle **Gemini Skill Saver** off in Antigravity Customizations.
